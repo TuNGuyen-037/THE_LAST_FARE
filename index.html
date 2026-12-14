@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111410">
+    <title>THE LAST FARE</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        background: #111410;
+        font-family: system-ui, sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        display: grid;
+        min-height: 100vh;
+        margin: 0;
+        place-items: center;
+        padding: 1rem;
+      }
+
+      canvas {
+        display: block;
+        width: min(100%, 960px);
+        height: auto;
+        aspect-ratio: 16 / 9;
+        border: 1px solid #41483d;
+        background: #20251e;
+      }
+    </style>
+  </head>
+  <body>
+    <main aria-label="Màn chơi THE LAST FARE">
+      <canvas
+        id="game-canvas"
+        width="960"
+        height="540"
+        role="img"
+        aria-label="Vùng hiển thị game THE LAST FARE. Gameplay chưa được triển khai."
+      >
+        Trình duyệt của bạn không hỗ trợ canvas.
+      </canvas>
+    </main>
+  </body>
+</html>
