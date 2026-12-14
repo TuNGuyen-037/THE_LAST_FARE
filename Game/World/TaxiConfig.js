@@ -7,5 +7,5 @@ export const TAXI_CONFIG = Object.freeze({
   maxSpeed: 250,
   steeringRate: 2.4,
   drag: 42,
-  startAngle: Math.PI / 2,
+  startAngle: 0,
 });

@@ -31,8 +31,8 @@ function render() {
   context.lineWidth = 3;
   context.setLineDash([22, 18]);
   context.beginPath();
-  context.moveTo(road.x + 12, ROAD_LAYOUT.laneCenterY);
-  context.lineTo(road.x + road.width - 12, ROAD_LAYOUT.laneCenterY);
+  context.moveTo(ROAD_LAYOUT.laneCenterX, road.y + 12);
+  context.lineTo(ROAD_LAYOUT.laneCenterX, road.y + road.height - 12);
   context.stroke();
   context.setLineDash([]);
 

@@ -2,7 +2,7 @@
 
 ## 1. Nền tảng và trạng thái
 
-Prototype dùng JavaScript thuần chạy trong trình duyệt, với màn chơi 2D nhìn từ trên xuống. Không dùng Unity/C# hay thư viện ngoài ở giai đoạn đầu. Ưu tiên Canvas 2D; có thể dùng DOM/CSS cho UI. CP1 hiện có blockout đường thẳng, xe taxi, input bàn phím và va chạm với biên đường. `run.bat` chạy local server bằng Python 3 để hỗ trợ ES modules.
+Prototype dùng JavaScript thuần chạy trong trình duyệt, với màn chơi 2D nhìn từ trên xuống theo khung dọc 9:16. Không dùng Unity/C# hay thư viện ngoài ở giai đoạn đầu. Ưu tiên Canvas 2D; có thể dùng DOM/CSS cho UI. CP1 hiện có blockout đường thẳng dọc, xe taxi, input bàn phím và va chạm với biên đường. `run.bat` chạy local server bằng Python 3 để hỗ trợ ES modules.
 
 ## 2. Cấu trúc hiện có
 

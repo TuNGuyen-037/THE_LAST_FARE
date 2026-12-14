@@ -13,7 +13,7 @@ Prototype game taxi kinh dị tâm lý, nơi người chơi lái xe, quan sát h
 
 ## Trạng thái hiện tại
 
-Repository có màn lái thử CP1: một đoạn đường thẳng, taxi hình khối, điều khiển bàn phím và va chạm với biên đường. Đây là blockout để thử cảm giác lái; chưa có cuốc taxi, NPC hay điều tra.
+Repository có màn lái thử CP1 theo chiều dọc (9:16): đường thẳng từ dưới lên trên, taxi hình khối, điều khiển bàn phím và va chạm với biên đường. Đây là blockout để thử cảm giác lái; chưa có cuốc taxi, NPC hay điều tra.
 
 ## Mở trang hiện tại
 
