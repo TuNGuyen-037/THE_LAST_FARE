@@ -8,9 +8,9 @@ Các mốc kiểm tra tiến độ để xây dựng Prototype 0.1. Mỗi checkp
 
 ### Đầu việc
 
-- Tạo trang chơi 2D nhìn từ trên xuống và một đoạn đường làng nhỏ.
+- Tạo POV 2D cách điệu và minimap nhìn từ trên xuống cho một đoạn đường làng nhỏ.
 - Tạo taxi 2D có thể tăng tốc, phanh, rẽ và va chạm với biên đường.
-- Thiết lập camera/viewport nhìn toàn bộ khu vực thử nghiệm.
+- Đồng bộ POV và dashboard với trạng thái xe; minimap thể hiện vị trí taxi.
 - Bố trí điểm xuất phát và điểm đến để kiểm tra tuyến đường.
 
 ### Đạt khi

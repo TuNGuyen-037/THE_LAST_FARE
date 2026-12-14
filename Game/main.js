@@ -1,21 +1,30 @@
 import { GameLoop } from "../Engine/Core/GameLoop.js";
 import { KeyboardInput } from "../Engine/Input/KeyBoardInput.js";
+import { DriverView } from "../UI/DriverView.js";
+import { Dashboard } from "../UI/Dashboard.js";
 import { ROAD_LAYOUT } from "./World/RoadData.js";
 import { TAXI_CONFIG } from "./World/TaxiConfig.js";
 import { Taxi } from "./Vehicle/Taxi.js";
+import { VehicleState } from "./Vehicle/VehicleState.js";
 
 const canvas = document.querySelector("#game-canvas");
 const context = canvas?.getContext("2d");
+const driverContainer = document.getElementById("driver-view");
+const dashboardContainer = document.querySelector(".game-dashboard");
 
-if (!canvas || !context) {
-  throw new Error("Không tìm thấy canvas 2D để chạy game.");
+if (!canvas || !context || !driverContainer || !dashboardContainer) {
+  throw new Error("Thiếu canvas bản đồ, vùng POV hoặc bảng trạng thái xe.");
 }
 
 const input = new KeyboardInput();
 const taxi = new Taxi(TAXI_CONFIG, ROAD_LAYOUT.bounds, ROAD_LAYOUT.start);
+const vehicleState = new VehicleState();
+const driverView = new DriverView(driverContainer);
+const dashboard = new Dashboard(dashboardContainer);
 
 function update(deltaTime) {
   taxi.update(input.getControls(), deltaTime);
+  vehicleState.syncFromTaxi(taxi);
 }
 
 function render() {
@@ -40,10 +49,9 @@ function render() {
   drawMarker(ROAD_LAYOUT.destination, "B", "#dfbd65");
   drawTaxi();
 
-  context.fillStyle = "#f1f0e8";
-  context.font = "16px system-ui, sans-serif";
-  context.fillText("W / ↑: ga · S / ↓: phanh · A/D hoặc ←/→: rẽ", 24, 32);
-  context.fillText(`Tốc độ: ${Math.round(Math.abs(taxi.speed))}`, 24, 58);
+  // Keep POV and dashboard in sync with the same simulation frame.
+  driverView.render(vehicleState);
+  dashboard.render(vehicleState);
 }
 
 function drawMarker(point, label, color) {
@@ -68,6 +76,19 @@ function drawTaxi() {
   context.fillRect(-taxi.width / 2, -taxi.height / 2, taxi.width, taxi.height);
   context.fillStyle = "#26323a";
   context.fillRect(-taxi.width / 2 + 4, -taxi.height / 2 + 8, taxi.width - 8, 14);
+
+  // The pointed hood marks the taxi's forward direction on the minimap.
+  context.beginPath();
+  context.moveTo(-taxi.width * 0.32, -taxi.height / 2 + 7);
+  context.lineTo(0, -taxi.height / 2 - 10);
+  context.lineTo(taxi.width * 0.32, -taxi.height / 2 + 7);
+  context.closePath();
+  context.fillStyle = "#fff0ae";
+  context.fill();
+  context.strokeStyle = "#20231f";
+  context.lineWidth = 2;
+  context.stroke();
+
   context.restore();
 }
 

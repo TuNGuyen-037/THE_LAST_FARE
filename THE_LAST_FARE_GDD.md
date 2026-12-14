@@ -5,7 +5,7 @@
 **Date:** 11/12/2026  
 **Genre:** Taxi Driving · Psychological Horror · Decision-based Survival
 **Platform:** Trình duyệt desktop (prototype)
-**Công nghệ prototype:** JavaScript thuần, gameplay 2D nhìn từ trên xuống
+**Công nghệ prototype:** JavaScript thuần, Canvas 2D với POV tài xế cách điệu và minimap nhìn từ trên xuống
 **Mode:** Single-player
 
 ---
@@ -644,13 +644,13 @@ Với hai thực thể này, prototype đã có thể chứng minh được đi�
 **Thời gian dự kiến: 3–5 ngày**
 
 - Tạo trang chơi 2D chạy trong trình duyệt và khu vực thử nghiệm nhỏ.
-- Tạo taxi 2D nhìn từ trên xuống.
+- Tạo taxi 2D; trình bày POV cách điệu và minimap nhìn từ trên xuống.
 - Điều khiển tăng tốc, phanh, rẽ.
 - Camera/viewport theo dõi khu vực chơi.
 - Tạo đường làng và va chạm.
 - Kiểm tra cảm giác lái.
 
-**Tiêu chí hoàn thành:** Người chơi có thể lái xe từ điểm A đến B, dừng xe và đón khách.
+**Tiêu chí hoàn thành:** Người chơi có thể lái xe từ điểm A đến B, dừng xe và đón khách; POV/dashboard đồng bộ với trạng thái xe.
 
 ### Phase 2 — Taxi Simulator
 
@@ -726,17 +726,22 @@ Với hai thực thể này, prototype đã có thể chứng minh được đi�
 
 ## 9.1. Công nghệ prototype
 
-**JavaScript thuần + HTML/CSS trong trình duyệt; màn chơi 2D nhìn từ trên xuống.** Phạm vi này cho phép bắt đầu mà không cần Unity. Ưu tiên Canvas 2D có sẵn của trình duyệt, chưa thêm framework hay bước build. Trang HTML và blockout lái xe CP1 đã có; hướng dẫn chạy nằm trong README.
+**JavaScript thuần + HTML/CSS trong trình duyệt; Canvas 2D cho POV tài xế cách điệu và minimap từ trên xuống.** Phạm vi này cho phép bắt đầu mà không cần Unity. Chưa thêm framework hay bước build. Trang HTML, blockout lái xe và kết nối dashboard CP1 đã có; hướng dẫn chạy nằm trong README.
 
 ## 9.2. Cấu trúc thư mục
 
 ```text
 THE_LAST_FARE/
-├── index.html              entry point dự kiến (chưa tạo)
-├── style.css               giao diện trang dự kiến (chưa tạo)
-├── Engine/                 scaffold JavaScript hiện có
-├── Game/                   module gameplay dự kiến
-├── UI/                     giao diện dự kiến
+├── index.html
+├── run.bat
+├── Engine/
+│   ├── Core/GameLoop.js
+│   └── Input/KeyBoardInput.js
+├── Game/
+│   ├── main.js
+│   ├── Vehicle/Taxi.js, VehicleState.js
+│   └── World/RoadData.js, TaxiConfig.js, RoadCollision.js
+├── UI/DriverView.js, Dashboard.js, styles/driver-view.css
 └── Assets/                 tài nguyên (hiện chủ yếu là placeholder)
 ```
 

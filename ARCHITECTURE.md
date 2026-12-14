@@ -2,7 +2,7 @@
 
 ## 1. Nền tảng và trạng thái
 
-Prototype dùng JavaScript thuần chạy trong trình duyệt, với màn chơi 2D nhìn từ trên xuống theo khung dọc 9:16. Không dùng Unity/C# hay thư viện ngoài ở giai đoạn đầu. Ưu tiên Canvas 2D; có thể dùng DOM/CSS cho UI. CP1 hiện có blockout đường thẳng dọc, xe taxi, input bàn phím và va chạm với biên đường. `run.bat` chạy local server bằng Python 3 để hỗ trợ ES modules.
+Prototype dùng JavaScript thuần chạy trong trình duyệt. Màn chơi 2D Canvas dùng POV toàn màn hình, minimap dọc 9:16 nổi ở góc trên bên phải và dashboard HUD ở dưới. Vô lăng hiện là hình minh họa; biểu tượng taxi có mũi chỉ hướng. Không dùng Unity/C# hay thư viện ngoài ở giai đoạn đầu. CP1 hiện có blockout đường thẳng, xe taxi, input bàn phím, va chạm biên, DriverView và dashboard. Tốc độ lấy từ mô phỏng taxi; nhiên liệu/tình trạng hiện là giá trị khởi tạo. `run.bat` chạy local server bằng Python 3 để hỗ trợ ES modules.
 
 ## 2. Cấu trúc hiện có
 
@@ -13,13 +13,16 @@ Engine/
   ECS/                  Component.js, Entity.js, System.js
   Input/                KeyBoardInput.js
   Physics/              placeholder
-  Rendering/            placeholder
+  Rendering/            Camera.js, DriverRenderer.js (placeholder)
 Game/
-  Vehicle/              Taxi.js
+  Vehicle/              Taxi.js, VehicleState.js
   World/                RoadData.js, TaxiConfig.js, RoadCollision.js
   main.js               khởi tạo màn chơi CP1
 Tests/                  placeholder
-UI/                     placeholder
+UI/
+  DriverView.js         vẽ POV tài xế cách điệu từ trạng thái xe
+  Dashboard.js          trình bày tốc độ, nhiên liệu, tình trạng
+  styles/driver-view.css
 ```
 
 Không cần xây engine tổng quát hoặc triển khai đầy đủ ECS trước khi có màn chơi đầu tiên. Dùng cấu trúc sẵn có khi nó giúp chia nhỏ tính năng thật; tránh tạo abstraction chỉ để lấp thư mục.
@@ -37,11 +40,12 @@ Không cần xây engine tổng quát hoặc triển khai đầy đủ ECS trư�
 ## 4. Luồng dữ liệu
 
 1. Input tạo lệnh lái hoặc tương tác.
-2. Vehicle cập nhật chuyển động; Mission kiểm tra điểm đón/đến.
-3. Encounter trả về quan sát phù hợp với hành động và ngữ cảnh.
-4. Detection ghi mô tả quan sát, nguồn và độ tin cậy.
-5. UI chỉ hiển thị bằng chứng đã thu thập và chuyển lựa chọn tới gameplay.
-6. Encounter/Survival áp dụng kết quả; Debrief tóm tắt tài nguyên và manh mối.
+2. Vehicle cập nhật chuyển động; VehicleState đồng bộ trạng thái hiển thị.
+3. GameLoop gọi render; DriverView và Dashboard nhận cùng VehicleState, minimap vẽ vị trí xe.
+4. Mission kiểm tra điểm đón/đến; Encounter trả về quan sát phù hợp với hành động và ngữ cảnh.
+5. Detection ghi mô tả quan sát, nguồn và độ tin cậy.
+6. UI chỉ hiển thị bằng chứng đã thu thập và chuyển lựa chọn tới gameplay.
+7. Encounter/Survival áp dụng kết quả; Debrief tóm tắt tài nguyên và manh mối.
 
 Danh tính thật chỉ thuộc dữ liệu nội bộ của encounter. Không đưa trường định danh đó vào model UI hoặc nội dung bằng chứng.
 

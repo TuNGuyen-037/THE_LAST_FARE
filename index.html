@@ -5,47 +5,38 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#111410">
     <title>THE LAST FARE</title>
-    <style>
-      :root {
-        color-scheme: dark;
-        background: #111410;
-        font-family: system-ui, sans-serif;
-      }
-
-      * {
-        box-sizing: border-box;
-      }
-
-      body {
-        display: grid;
-        min-height: 100vh;
-        margin: 0;
-        place-items: center;
-        padding: 1rem;
-      }
-
-      canvas {
-        display: block;
-        width: min(100%, 540px, 52vh);
-        height: auto;
-        aspect-ratio: 9 / 16;
-        border: 1px solid #41483d;
-        background: #20251e;
-      }
-    </style>
+    <link rel="stylesheet" href="./UI/styles/driver-view.css">
+    <script type="module" src="./Game/main.js"></script>
   </head>
   <body>
-    <main aria-label="Màn chơi THE LAST FARE">
-      <canvas
-        id="game-canvas"
-        width="540"
-        height="960"
-        role="img"
-        aria-label="Màn chơi 2D THE LAST FARE: taxi trên đường thử."
-      >
-        Trình duyệt của bạn không hỗ trợ canvas.
-      </canvas>
+    <main class="game-screen">
+      <section class="driver-view" id="driver-view" aria-label="Góc nhìn người lái">
+        <div class="driver-view-label">DRIVER VIEW · FIRST PERSON</div>
+        <div class="driver-view-overlay">NIGHT DRIVE</div>
+
+        <section class="road-map-panel" aria-label="Bản đồ đường thử">
+          <h2>ROUTE MAP</h2>
+          <canvas
+            id="game-canvas"
+            width="540"
+            height="960"
+            role="img"
+            aria-label="Bản đồ đường dọc, điểm A ở dưới và điểm B ở trên. Mũi taxi chỉ hướng xe."
+          >
+            Trình duyệt của bạn không hỗ trợ canvas.
+          </canvas>
+        </section>
+
+        <div class="steering-wheel" aria-hidden="true"></div>
+        <p class="controls-help">W / ↑: ga · S / ↓: phanh · A/D hoặc ←/→: rẽ</p>
+
+        <aside class="game-dashboard" aria-label="Trạng thái xe">
+          <h2>VEHICLE STATUS</h2>
+          <div class="vehicle-stat" id="speed">0 KM/H</div>
+          <div class="vehicle-stat" id="fuel">FUEL: 68%</div>
+          <div class="vehicle-stat" id="condition">CONDITION: GOOD (100%)</div>
+        </aside>
+      </section>
     </main>
-    <script type="module" src="./Game/main.js"></script>
   </body>
 </html>

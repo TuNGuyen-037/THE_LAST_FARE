@@ -8,7 +8,7 @@ Tài liệu này xác định mục tiêu sản phẩm, phạm vi và tiêu chí
 
 THE LAST FARE là game single-player trên PC, kết hợp mô phỏng lái taxi, kinh dị tâm lý và sinh tồn. Người chơi kiếm sống bằng các cuốc taxi ban ngày, chuẩn bị xe trước ca đêm, rồi quan sát và điều tra những hành khách đáng ngờ để quyết định đón, từ chối, điều tra thêm hay rời đi.
 
-**Nền tảng prototype đã chọn:** JavaScript thuần chạy trong trình duyệt, hình ảnh 2D nhìn từ trên xuống và điều khiển bàn phím. Đây là phạm vi prototype; GDD cũ có các đề xuất Unity/3D cần được xem là thay thế bởi quyết định này.
+**Nền tảng prototype đã chọn:** JavaScript thuần chạy trong trình duyệt, hình ảnh 2D Canvas với POV tài xế cách điệu và minimap nhìn từ trên xuống, điều khiển bàn phím. Đây là phạm vi prototype; GDD cũ có các đề xuất Unity/3D cần được xem là thay thế bởi quyết định này.
 
 ## 3. Người chơi mục tiêu và trải nghiệm mong muốn
 

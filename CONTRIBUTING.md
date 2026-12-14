@@ -5,7 +5,7 @@ Cảm ơn bạn đã muốn đóng góp. Dự án đang ở giai đoạn prototy
 ## Trước khi bắt đầu
 
 - Kiểm tra issue/checkpoint liên quan và xác định thay đổi nằm trong phạm vi prototype.
-- Prototype hiện dùng JavaScript thuần trên trình duyệt, màn chơi 2D nhìn từ trên xuống; không thêm engine, framework hoặc build tool nếu chưa giải thích lý do và ảnh hưởng.
+- Prototype hiện dùng JavaScript thuần trên trình duyệt, POV cách điệu kèm minimap nhìn từ trên xuống; không thêm engine, framework hoặc build tool nếu chưa giải thích lý do và ảnh hưởng.
 - Nếu thay đổi làm đổi quyết định thiết kế (nền tảng, điều khiển, cách tiết lộ bằng chứng, phạm vi gameplay), hãy cập nhật tài liệu liên quan.
 - Không thêm dependency, framework hay tài nguyên lớn nếu chưa giải thích lý do và ảnh hưởng.
 

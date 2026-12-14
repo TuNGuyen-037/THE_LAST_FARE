@@ -1,0 +1,194 @@
+:root {
+  color-scheme: dark;
+  background: #080d12;
+  color: #edf0e8;
+  font-family: system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  overflow: hidden;
+}
+
+.game-screen,
+.driver-view {
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+}
+
+.driver-view {
+  position: relative;
+  min-height: 320px;
+  overflow: hidden;
+  background: #101923;
+}
+
+.driver-view-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.driver-view-label,
+.driver-view-overlay,
+.controls-help {
+  position: absolute;
+  z-index: 2;
+  color: #edf0e8;
+  font-family: monospace;
+  text-shadow: 0 1px 5px #000;
+  pointer-events: none;
+}
+
+.driver-view-label {
+  top: clamp(14px, 3vh, 28px);
+  left: clamp(16px, 2vw, 28px);
+  font-size: clamp(12px, 1.5vw, 18px);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.driver-view-overlay {
+  top: clamp(14px, 3vh, 28px);
+  left: 50%;
+  transform: translateX(-50%);
+  color: #c0c9bf;
+  font-size: 12px;
+  letter-spacing: 0.15em;
+}
+
+.road-map-panel {
+  position: absolute;
+  z-index: 3;
+  top: clamp(12px, 3vh, 26px);
+  right: clamp(12px, 2vw, 26px);
+  display: grid;
+  width: clamp(112px, 16vw, 168px);
+  height: clamp(176px, 34vh, 248px);
+  justify-items: center;
+  align-content: start;
+  gap: 8px;
+  padding: 10px 8px;
+  overflow: hidden;
+  border: 5px solid #050809;
+  border-radius: 16px;
+  background: rgba(3, 8, 10, 0.88);
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.55);
+}
+
+.road-map-panel h2,
+.game-dashboard h2 {
+  margin: 0;
+  color: #d7dfd4;
+  font-family: monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+}
+
+#game-canvas {
+  display: block;
+  width: auto;
+  height: calc(100% - 30px);
+  max-width: 100%;
+  aspect-ratio: 9 / 16;
+  border: 1px solid #465143;
+  background: #20251e;
+}
+
+.steering-wheel {
+  position: absolute;
+  z-index: 2;
+  bottom: clamp(-34px, -4vh, -18px);
+  left: 50%;
+  width: clamp(112px, 17vh, 168px);
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  border: clamp(9px, 1.5vh, 14px) solid #080c0d;
+  border-radius: 50%;
+  background:
+    linear-gradient(90deg, transparent 46%, #080c0d 47% 53%, transparent 54%),
+    linear-gradient(28deg, transparent 44%, #080c0d 45% 52%, transparent 53%),
+    radial-gradient(circle, #111718 0 18%, transparent 19%);
+  box-shadow: 0 0 0 2px rgba(160, 169, 160, 0.18), 0 0 24px #000;
+  opacity: 0.92;
+  pointer-events: none;
+}
+
+.controls-help {
+  bottom: clamp(14px, 3vh, 28px);
+  left: clamp(16px, 2vw, 28px);
+  margin: 0;
+  font-size: clamp(10px, 1.2vw, 13px);
+}
+
+.game-dashboard {
+  position: absolute;
+  z-index: 3;
+  right: clamp(12px, 2vw, 26px);
+  bottom: clamp(12px, 3vh, 26px);
+  display: grid;
+  width: clamp(210px, 29vw, 320px);
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 14px;
+  padding: 14px 16px;
+  border: 2px solid #050809;
+  border-radius: 12px;
+  background: rgba(3, 8, 10, 0.9);
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.55);
+}
+
+.game-dashboard h2,
+#condition {
+  grid-column: 1 / -1;
+}
+
+.vehicle-stat {
+  color: #dce5d8;
+  font-family: monospace;
+  font-size: clamp(11px, 1.2vw, 14px);
+}
+
+#speed {
+  color: #fff4c2;
+  font-size: clamp(22px, 3vw, 32px);
+  font-weight: 700;
+}
+
+@media (max-width: 560px) {
+  .driver-view-overlay {
+    top: auto;
+    bottom: 17%;
+    left: 16px;
+    transform: none;
+  }
+
+  .road-map-panel {
+    width: 108px;
+    height: 164px;
+    border-width: 4px;
+    border-radius: 12px;
+    padding: 7px 5px;
+  }
+
+  .game-dashboard {
+    right: 10px;
+    bottom: 10px;
+    width: 190px;
+    gap: 6px 10px;
+    padding: 10px 12px;
+  }
+
+  .steering-wheel {
+    left: 30%;
+  }
+}

@@ -5,7 +5,7 @@ Prototype game taxi kinh dị tâm lý, nơi người chơi lái xe, quan sát h
 ## Hướng phát triển hiện tại
 
 - JavaScript thuần chạy trong trình duyệt desktop.
-- Màn chơi 2D nhìn từ trên xuống; dự kiến dùng Canvas 2D.
+- Màn chơi 2D Canvas gồm POV tài xế cách điệu và minimap đường nhìn từ trên xuống.
 - Không cần Unity, C# hay framework game ngoài cho prototype ban đầu.
 - Làm theo từng cổng: lái xe → cuốc taxi → điều tra → hậu quả → hoàn thiện → playtest.
 
@@ -13,7 +13,7 @@ Prototype game taxi kinh dị tâm lý, nơi người chơi lái xe, quan sát h
 
 ## Trạng thái hiện tại
 
-Repository có màn lái thử CP1 theo chiều dọc (9:16): đường thẳng từ dưới lên trên, taxi hình khối, điều khiển bàn phím và va chạm với biên đường. Đây là blockout để thử cảm giác lái; chưa có cuốc taxi, NPC hay điều tra.
+Repository có màn lái thử CP1 kiểu POV toàn màn hình, minimap dọc nổi ở góc trên bên phải và dashboard HUD ở dưới. Vô lăng là hình minh họa; mũi taxi trên minimap chỉ hướng xe. Taxi chạy trên đường thẳng, điều khiển bằng bàn phím và bị chặn ở biên đường. Tốc độ được đồng bộ với POV/dashboard; nhiên liệu và tình trạng xe hiện là giá trị mẫu, chưa có hệ thống tiêu hao/sửa chữa. Chưa có cuốc taxi, NPC hay điều tra.
 
 ## Mở trang hiện tại
 
@@ -26,7 +26,7 @@ Checkpoint đầu tiên là **CP1 — Driving Foundation**:
 1. Chỉnh thông số đường trong `Game/World/RoadData.js`.
 2. Chỉnh kích thước và cảm giác lái trong `Game/World/TaxiConfig.js`.
 3. Chạy `run.bat`, lái bằng W/S hoặc phím mũi tên; A/D hoặc trái/phải để rẽ.
-4. Kiểm tra lái từ A tới B, dừng xe và va vào biên đường.
+4. Quan sát POV, tốc độ trên dashboard và vị trí taxi trên minimap; kiểm tra lái từ A tới B và va chạm biên.
 
 Các file JavaScript dùng ES modules nên cần mở qua local server. Hiện chưa có lệnh build/test riêng.
 

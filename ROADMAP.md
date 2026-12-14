@@ -4,7 +4,7 @@ Roadmap này chuyển các checkpoint trong [DEVELOPMENT_CHECKPOINTS.md](DEVELOP
 
 | Giai đoạn | Phạm vi | Tiêu chí hoàn thành | Ước lượng |
 |---|---|---|---|
-| CP1 — Driving Foundation | Trang chơi 2D trên trình duyệt, taxi nhìn từ trên xuống, tăng tốc/phanh/rẽ, đường và va chạm. | Lái từ A đến B, dừng ổn định; không mắc kẹt ngoài ý muốn. | 3–5 ngày |
+| CP1 — Driving Foundation | POV 2D cách điệu, minimap dọc, taxi tăng tốc/phanh/rẽ, đồng bộ dashboard và va chạm biên. | Lái từ A đến B, dừng ổn định; không mắc kẹt ngoài ý muốn. | 3–5 ngày |
 | CP2 — Taxi Simulator | Nhận/chấp nhận cuốc, đón/trả khách, tiền thưởng, GPS đơn giản, ngày–đêm. | Hoàn tất một cuốc ban ngày từ đầu đến cuối và nhận tiền. | 3–4 ngày |
 | CP3 — Entity Recognition | The Lost, The Mimic, quan sát, gương, camera, câu hỏi, bằng chứng/sổ tay. | Có ít nhất ba cách thu thập bằng chứng; người chơi suy luận thay vì được lộ đáp án. | 5–7 ngày |
 | CP4 — Survival and Consequences | Hành vi theo lựa chọn, hậu quả lên xe/tài nguyên/sống sót; fear chỉ khi phù hợp. | Ít nhất một quyết định thay đổi rõ trạng thái/diễn biến; hậu quả dễ hiểu. | 4–5 ngày |
