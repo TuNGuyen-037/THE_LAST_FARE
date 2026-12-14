@@ -1,81 +1,64 @@
 # THE LAST FARE — Architecture
 
-## 1. Trạng thái và nguyên tắc
+## 1. Nền tảng và trạng thái
 
-Tài liệu mô tả cấu trúc mục tiêu cho prototype và phản ánh bộ khung hiện có. GDD đề xuất Unity 3D/C#, nhưng repository hiện có các thư mục `Engine/` và `Game/`, cùng một số tệp `.js`; chưa thấy cấu hình Unity, project manifest hay build/test pipeline ở root. Vì vậy, không giả định Unity đã được chọn hoặc các module dưới đây đã hoạt động. Chốt engine/toolchain trước khi triển khai sâu.
+Prototype dùng JavaScript thuần chạy trong trình duyệt, với màn chơi 2D nhìn từ trên xuống. Không dùng Unity/C# hay thư viện ngoài ở giai đoạn đầu. Ưu tiên Canvas 2D; có thể dùng DOM/CSS cho UI. Repository hiện chưa có trang HTML hay gameplay chạy được; các file JavaScript hiện có là scaffold.
 
-Nguyên tắc: module nhỏ, dữ liệu tách khỏi hành vi, luồng bằng chứng minh bạch, dễ kiểm thử; tránh hệ thống phức tạp trước khi gameplay cốt lõi được chứng minh.
-
-## 2. Cấu trúc repository hiện thấy
+## 2. Cấu trúc hiện có
 
 ```text
-Assets/                 Tài nguyên (hiện chủ yếu là placeholder)
+Assets/                 placeholder tài nguyên
 Engine/
   Core/                 EventSystem.js, GameLoop.js, SceneManager.js
   ECS/                  Component.js, Entity.js, System.js
   Input/                placeholder
   Physics/              placeholder
   Rendering/            placeholder
-Game/
-  Detection/            placeholder
-  EntityAI/             placeholder
-  Mission/              placeholder
-  Player/               placeholder
-  Survival/             placeholder
-  Vehicle/              placeholder
+Game/                   các thư mục gameplay placeholder
 Tests/                  placeholder
 UI/                     placeholder
-DEVELOPMENT_CHECKPOINTS.md
-THE_LAST_FARE_GDD.md
 ```
 
-Danh sách này là ảnh chụp cấu trúc hiện tại; cập nhật khi mã nguồn thay đổi. Các placeholder không nên được coi là hệ thống đã triển khai.
+Không cần xây engine tổng quát hoặc triển khai đầy đủ ECS trước khi có màn chơi đầu tiên. Dùng cấu trúc sẵn có khi nó giúp chia nhỏ tính năng thật; tránh tạo abstraction chỉ để lấp thư mục.
 
-## 3. Phân lớp mục tiêu
+## 3. Ranh giới module mục tiêu
 
-- **Core/runtime:** vòng lặp ứng dụng, cảnh, sự kiện và lifecycle. Core điều phối chứ không sở hữu quy tắc gameplay.
-- **Input:** chuyển input thiết bị thành lệnh trò chơi; gameplay không đọc trực tiếp phím vật lý.
-- **Vehicle/Physics:** điều khiển xe, va chạm, nhiên liệu và tình trạng xe.
-- **Mission:** vòng đời cuốc taxi, điểm đón/đến, thưởng và chu kỳ ca.
-- **EntityAI:** dữ liệu hành khách, trạng thái và phản ứng theo ngữ cảnh.
-- **Detection:** quan sát, bằng chứng, độ tin cậy và sổ tay; không tiết lộ danh tính thật trước quyết định.
-- **Survival:** hậu quả, tài nguyên, fear/damage nếu được đưa vào prototype.
-- **UI:** trình bày trạng thái và thu nhận quyết định; không tự tạo sự thật gameplay.
-- **Assets/Audio/Scenes:** tài nguyên và cảnh khi pipeline tương ứng được chọn.
+- **Core:** vòng cập nhật và chuyển trạng thái màn chơi; không chứa luật taxi hay điều tra.
+- **Input:** chuyển phím thành lệnh lái/tương tác.
+- **Vehicle/Physics:** vị trí, vận tốc, rẽ, va chạm, nhiên liệu và tình trạng xe.
+- **Mission:** cuốc taxi, điểm đón/đến và tiền thưởng.
+- **EntityAI:** dữ liệu hành khách, hành vi và phản ứng theo ngữ cảnh.
+- **Detection:** quan sát và bằng chứng; không để UI đọc danh tính thật.
+- **UI/Rendering:** vẽ trạng thái và gửi lựa chọn của người chơi tới gameplay.
 
-## 4. Luồng dữ liệu chính
+## 4. Luồng dữ liệu
 
-1. Input phát lệnh lái/tương tác.
-2. Vehicle cập nhật vận tốc, vị trí và tình trạng; Mission theo dõi điểm đến/điều kiện hoàn tất.
-3. Encounter cung cấp hành động quan sát dựa trên trạng thái và ngữ cảnh.
-4. Detection tạo bản ghi bằng chứng từ kết quả quan sát; UI hiển thị bản ghi đó.
-5. Người chơi chọn hành động; EntityAI/Encounter và Survival áp dụng kết quả tương ứng.
-6. Debrief tổng hợp thay đổi tài nguyên và manh mối.
+1. Input tạo lệnh lái hoặc tương tác.
+2. Vehicle cập nhật chuyển động; Mission kiểm tra điểm đón/đến.
+3. Encounter trả về quan sát phù hợp với hành động và ngữ cảnh.
+4. Detection ghi mô tả quan sát, nguồn và độ tin cậy.
+5. UI chỉ hiển thị bằng chứng đã thu thập và chuyển lựa chọn tới gameplay.
+6. Encounter/Survival áp dụng kết quả; Debrief tóm tắt tài nguyên và manh mối.
 
-Danh tính thật chỉ thuộc dữ liệu/runtime phía encounter. Module UI/Detection nhận các quan sát được phép, không đọc trực tiếp nhãn danh tính để quyết định hiển thị.
+Danh tính thật chỉ thuộc dữ liệu nội bộ của encounter. Không đưa trường định danh đó vào model UI hoặc nội dung bằng chứng.
 
 ## 5. Mô hình dữ liệu khái niệm
 
 - `Ride/Mission`: id, pickup, destination, status, reward.
-- `Encounter`: id, entity identity nội bộ, context, current state, available actions.
+- `Encounter`: id, identity nội bộ, context, state, available actions.
 - `Evidence`: id, observation, source/category, reliability, verified state, encounter id.
 - `VehicleState`: fuel, condition, active damage/equipment.
 - `SessionState`: phase, money, current mission/encounter, collected clues.
 
-ID ổn định và trạng thái được cập nhật một cách xác định để kết quả không bị áp dụng lặp khi chuyển state/event. Kiểu dữ liệu cụ thể tùy engine cuối cùng.
+Dùng ID ổn định và thao tác chuyển trạng thái có thể lặp an toàn để tránh trả thưởng hoặc áp dụng hậu quả nhiều lần.
 
-## 6. Ranh giới và phụ thuộc
+## 6. Chạy và kiểm tra
 
-`UI → application/use-case interfaces → gameplay modules → core/engine adapters` là hướng phụ thuộc mong muốn. Core không phụ thuộc trực tiếp vào UI; Detection không được phụ thuộc vào cách UI render; logic kết quả không nên bị chôn trong component giao diện. Dùng event khi cần thông báo thay đổi, nhưng tránh event toàn cục cho mọi lời gọi đơn giản.
+Repository chưa có build/test/lint command hoặc trang chạy được. Khi thêm `index.html`, ghi chính xác cách mở game vào README. Ưu tiên kiểm tra thủ công CP1 trên trình duyệt: lái từ A đến B, phanh/dừng, rẽ, va chạm mép đường và làm mới trang. Chỉ thêm test runner/build tool khi nhu cầu đã rõ.
 
-## 7. Kiểm thử và kỹ thuật
+## 7. Quyết định còn mở
 
-- Unit test cho chuyển trạng thái cuốc, ghi bằng chứng, cập nhật tài nguyên và điều kiện kết quả.
-- Integration/manual test cho lái xe, va chạm, tương tác trong scene và toàn bộ vòng lặp.
-- Kiểm tra riêng rằng UI không lộ danh tính thật trước khi người chơi quyết định.
-- Không thêm dependency hoặc framework lớn chỉ để tạo abstraction chưa cần thiết.
-- Build/test commands chưa được xác định trong repository; bổ sung sau khi toolchain được chọn.
-
-## 8. Quyết định cần chốt
-
-Engine/ngôn ngữ chính thức (GDD gợi ý Unity/C#, cấu trúc hiện tại có JavaScript), cách tổ chức scene/assets, cơ chế lưu, test runner và target build. Khi đã quyết định, cập nhật tài liệu này và bổ sung lệnh build/test có thể chạy được.
+- Trình duyệt desktop tối thiểu cần hỗ trợ.
+- Mở trực tiếp trang hay dùng local server, tùy việc có sử dụng ES modules hay không.
+- Cách đóng gói/phát hành và lưu tiến trình.
+- Quy ước input cuối cùng; hiện đề xuất bàn phím.

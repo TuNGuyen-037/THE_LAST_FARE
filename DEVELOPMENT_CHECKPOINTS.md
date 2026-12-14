@@ -8,15 +8,15 @@ Các mốc kiểm tra tiến độ để xây dựng Prototype 0.1. Mỗi checkp
 
 ### Đầu việc
 
-- Tạo scene 3D và một đoạn đường làng nhỏ.
-- Tạo taxi có thể tăng tốc, phanh, rẽ và va chạm.
-- Thiết lập camera góc nhìn trong xe.
+- Tạo trang chơi 2D nhìn từ trên xuống và một đoạn đường làng nhỏ.
+- Tạo taxi 2D có thể tăng tốc, phanh, rẽ và va chạm với biên đường.
+- Thiết lập camera/viewport nhìn toàn bộ khu vực thử nghiệm.
 - Bố trí điểm xuất phát và điểm đến để kiểm tra tuyến đường.
 
 ### Đạt khi
 
 - Người chơi lái được từ điểm A đến B, dừng xe và điều khiển ổn định.
-- Đường và va chạm không khiến xe mắc kẹt ngoài ý muốn.
+- Đường và va chạm không khiến xe mắc kẹt ngoài ý muốn; giao diện chạy được trong trình duyệt mục tiêu.
 - Cảm giác lái đủ tốt để tiếp tục xây gameplay trên đó.
 
 ## CP2 — Taxi Simulator

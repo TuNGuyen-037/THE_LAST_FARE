@@ -60,4 +60,4 @@ Prototype ưu tiên tiền, nhiên liệu, tình trạng xe/engine, đèn/camera
 
 ## 8. Lưu ý trạng thái triển khai
 
-Đặc tả này mô tả hành vi mục tiêu, không khẳng định các tính năng đã được hiện thực. Trước khi phát triển, xác nhận engine, scene/build pipeline và sơ đồ input; xem [ARCHITECTURE.md](ARCHITECTURE.md). Các checkpoint và tiêu chí cổng nằm trong [DEVELOPMENT_CHECKPOINTS.md](DEVELOPMENT_CHECKPOINTS.md).
+Đặc tả này mô tả hành vi mục tiêu, không khẳng định các tính năng đã được hiện thực. Prototype đã chọn JavaScript thuần chạy trong trình duyệt với hình ảnh 2D nhìn từ trên xuống; trình duyệt mục tiêu và cách đóng gói cuối cùng vẫn cần chốt. Xem [ARCHITECTURE.md](ARCHITECTURE.md). Các checkpoint và tiêu chí cổng nằm trong [DEVELOPMENT_CHECKPOINTS.md](DEVELOPMENT_CHECKPOINTS.md).

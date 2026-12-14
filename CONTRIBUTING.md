@@ -5,14 +5,15 @@ Cảm ơn bạn đã muốn đóng góp. Dự án đang ở giai đoạn prototy
 ## Trước khi bắt đầu
 
 - Kiểm tra issue/checkpoint liên quan và xác định thay đổi nằm trong phạm vi prototype.
-- Nếu thay đổi làm đổi quyết định thiết kế (engine, điều khiển, cách tiết lộ bằng chứng, phạm vi gameplay), hãy mở thảo luận/issue trước thay vì âm thầm đổi hướng.
+- Prototype hiện dùng JavaScript thuần trên trình duyệt, màn chơi 2D nhìn từ trên xuống; không thêm engine, framework hoặc build tool nếu chưa giải thích lý do và ảnh hưởng.
+- Nếu thay đổi làm đổi quyết định thiết kế (nền tảng, điều khiển, cách tiết lộ bằng chứng, phạm vi gameplay), hãy cập nhật tài liệu liên quan.
 - Không thêm dependency, framework hay tài nguyên lớn nếu chưa giải thích lý do và ảnh hưởng.
 
 ## Quy trình đề xuất
 
 1. Tạo nhánh riêng từ nhánh mặc định.
 2. Giữ mỗi thay đổi tập trung vào một mục tiêu; cập nhật tài liệu liên quan khi hành vi hoặc phạm vi thay đổi.
-3. Chạy kiểm tra phù hợp với ngôn ngữ/toolchain của thay đổi. Repository hiện chưa công bố build/test command; đừng ghi nhận kiểm tra là thành công nếu chưa thực sự chạy được.
+3. Chạy kiểm tra phù hợp với JavaScript/trình duyệt. Repository hiện chưa có trang chạy hoặc build/test command; đừng ghi nhận kiểm tra là thành công nếu chưa thực sự chạy được.
 4. Mở pull request mô tả mục tiêu, thay đổi, cách kiểm tra, ảnh hưởng gameplay và nội dung chưa hoàn tất. Thêm ảnh/video khi thay đổi hình ảnh hoặc UI nếu có thể.
 
 ## Quy ước code

@@ -3,9 +3,9 @@
 
 **Version:** 1.0  
 **Date:** 11/12/2026  
-**Genre:** Driving Simulator · Psychological Horror · Survival  
-**Platform:** PC  
-**Engine đề xuất:** Unity 3D  
+**Genre:** Taxi Driving · Psychological Horror · Decision-based Survival
+**Platform:** Trình duyệt desktop (prototype)
+**Công nghệ prototype:** JavaScript thuần, gameplay 2D nhìn từ trên xuống
 **Mode:** Single-player
 
 ---
@@ -643,10 +643,10 @@ Với hai thực thể này, prototype đã có thể chứng minh được đi�
 
 **Thời gian dự kiến: 3–5 ngày**
 
-- Tạo scene 3D.
-- Tạo xe taxi.
+- Tạo trang chơi 2D chạy trong trình duyệt và khu vực thử nghiệm nhỏ.
+- Tạo taxi 2D nhìn từ trên xuống.
 - Điều khiển tăng tốc, phanh, rẽ.
-- Camera góc nhìn thứ nhất.
+- Camera/viewport theo dõi khu vực chơi.
 - Tạo đường làng và va chạm.
 - Kiểm tra cảm giác lái.
 
@@ -724,82 +724,20 @@ Với hai thực thể này, prototype đã có thể chứng minh được đi�
 
 # 9. KIẾN TRÚC KỸ THUẬT
 
-## 9.1. Công nghệ đề xuất
+## 9.1. Công nghệ prototype
 
-**Unity 3D + C#**
-
-Lý do:
-
-- Phù hợp với game PC 3D.
-- Có hệ thống vật lý và va chạm.
-- Dễ tổ chức gameplay thành các module.
-- Hỗ trợ UI, âm thanh, animation và AI NPC.
-- Phù hợp để xây dựng prototype theo từng giai đoạn.
+**JavaScript thuần + HTML/CSS trong trình duyệt; màn chơi 2D nhìn từ trên xuống.** Phạm vi này cho phép bắt đầu mà không cần Unity. Ưu tiên Canvas 2D có sẵn của trình duyệt, chưa thêm framework hay bước build. Repository hiện chưa có trang HTML hoặc hướng dẫn chạy game; cần tạo chúng ở CP1.
 
 ## 9.2. Cấu trúc thư mục
 
 ```text
 THE_LAST_FARE/
-│
-├── Assets/
-│   ├── Scenes/
-│   │   ├── MainMenu.unity
-│   │   ├── Village.unity
-│   │   └── NightEncounter.unity
-│   │
-│   ├── Scripts/
-│   │   ├── Vehicle/
-│   │   │   ├── VehicleController.cs
-│   │   │   ├── VehicleCondition.cs
-│   │   │   └── VehicleCamera.cs
-│   │   │
-│   │   ├── Taxi/
-│   │   │   ├── RideManager.cs
-│   │   │   ├── PassengerPickup.cs
-│   │   │   └── FareSystem.cs
-│   │   │
-│   │   ├── World/
-│   │   │   ├── DayNightManager.cs
-│   │   │   ├── WeatherManager.cs
-│   │   │   └── RoadEventManager.cs
-│   │   │
-│   │   ├── Entities/
-│   │   │   ├── EntityData.cs
-│   │   │   ├── EntityBehavior.cs
-│   │   │   ├── EntitySpawner.cs
-│   │   │   └── EntityState.cs
-│   │   │
-│   │   ├── Investigation/
-│   │   │   ├── EvidenceManager.cs
-│   │   │   ├── ObservationSystem.cs
-│   │   │   ├── QuestionSystem.cs
-│   │   │   ├── RecognitionSystem.cs
-│   │   │   └── BestiaryManager.cs
-│   │   │
-│   │   ├── Survival/
-│   │   │   ├── FearSystem.cs
-│   │   │   ├── DamageSystem.cs
-│   │   │   └── SurvivalManager.cs
-│   │   │
-│   │   ├── UI/
-│   │   │   ├── PhoneUI.cs
-│   │   │   ├── GPSUI.cs
-│   │   │   ├── EvidenceUI.cs
-│   │   │   └── BestiaryUI.cs
-│   │   │
-│   │   └── Core/
-│   │       ├── GameManager.cs
-│   │       ├── SaveManager.cs
-│   │       └── AudioManager.cs
-│   │
-│   ├── Prefabs/
-│   ├── Materials/
-│   ├── Models/
-│   ├── Audio/
-│   ├── Animations/
-│   └── UI/
-│
-└── ProjectSettings/
+├── index.html              entry point dự kiến (chưa tạo)
+├── style.css               giao diện trang dự kiến (chưa tạo)
+├── Engine/                 scaffold JavaScript hiện có
+├── Game/                   module gameplay dự kiến
+├── UI/                     giao diện dự kiến
+└── Assets/                 tài nguyên (hiện chủ yếu là placeholder)
 ```
 
 ## 9.3. Thiết kế dữ liệu thực thể
@@ -810,55 +748,45 @@ Hãy dùng dữ liệu để định nghĩa thực thể và code để điều 
 
 Ví dụ:
 
-```csharp
-public enum EntityType
-{
-    Hollow,
-    Lost,
-    Mimic,
-    Wanderer,
-    Passenger
-}
+```js
+const EntityType = Object.freeze({
+  HOLLOW: "Hollow",
+  LOST: "Lost",
+  MIMIC: "Mimic",
+  WANDERER: "Wanderer",
+  PASSENGER: "Passenger",
+});
 
-public enum EntityDisposition
-{
-    Friendly,
-    Neutral,
-    Hostile,
-    Unpredictable
-}
+const EntityDisposition = Object.freeze({
+  FRIENDLY: "Friendly",
+  NEUTRAL: "Neutral",
+  HOSTILE: "Hostile",
+  UNPREDICTABLE: "Unpredictable",
+});
 
-[System.Serializable]
-public class EntityData
-{
-    public string entityName;
-
-    public EntityType entityType;
-
-    public EntityDisposition disposition;
-
-    public int dangerLevel;
-
-    public List<string> evidenceTags;
-
-    public string description;
-}
+const entityData = {
+  entityName: "",
+  entityType: EntityType.LOST,
+  disposition: EntityDisposition.NEUTRAL,
+  dangerLevel: 0,
+  evidenceTags: [],
+  description: "",
+};
 ```
 
 Một thực thể cần có thêm trạng thái hành vi:
 
-```csharp
-public enum EntityState
-{
-    Waiting,
-    Approaching,
-    Talking,
-    Boarding,
-    Riding,
-    Suspicious,
-    Attacking,
-    Leaving
-}
+```js
+const EntityState = Object.freeze({
+  WAITING: "Waiting",
+  APPROACHING: "Approaching",
+  TALKING: "Talking",
+  BOARDING: "Boarding",
+  RIDING: "Riding",
+  SUSPICIOUS: "Suspicious",
+  ATTACKING: "Attacking",
+  LEAVING: "Leaving",
+});
 ```
 
 Điểm quan trọng là `EntityType` và `EntityDisposition` phải tách riêng.
@@ -880,20 +808,14 @@ Mô hình:
 
 Cấu trúc bằng chứng:
 
-```csharp
-[System.Serializable]
-public class Evidence
-{
-    public string evidenceId;
-
-    public string description;
-
-    public string category;
-
-    public float reliability;
-
-    public bool isVerified;
-}
+```js
+const evidence = {
+  evidenceId: "",
+  description: "", // Điều người chơi quan sát được, không phải kết luận danh tính.
+  category: "",
+  reliability: 0, // Giá trị dự kiến trong khoảng 0–1.
+  isVerified: false,
+};
 ```
 
 Khi người chơi kiểm tra gương, hệ thống không nên trả về trực tiếp loại thực thể. Nó chỉ thêm bằng chứng vào danh sách.
@@ -970,7 +892,7 @@ Mục tiêu là tạo ra sự không chắc chắn có căn cứ, chứ không p
 Có thể sử dụng:
 
 - State Machine.
-- ScriptableObject.
+- Plain JavaScript objects cho dữ liệu cấu hình.
 - Event System.
 - Rule-based Behavior.
 
@@ -992,7 +914,7 @@ Prototype được xem là thành công khi:
 
 ## 12.1. Checklist phát triển
 
-- [ ] Tạo Unity project và scene đầu tiên.
+- [ ] Tạo entry point HTML và màn chơi 2D đầu tiên.
 - [ ] Tạo bản đồ đường quê nhỏ.
 - [ ] Làm xe taxi có thể điều khiển.
 - [ ] Làm hệ thống nhận cuốc xe.

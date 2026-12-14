@@ -8,7 +8,7 @@ Tài liệu này xác định mục tiêu sản phẩm, phạm vi và tiêu chí
 
 THE LAST FARE là game single-player trên PC, kết hợp mô phỏng lái taxi, kinh dị tâm lý và sinh tồn. Người chơi kiếm sống bằng các cuốc taxi ban ngày, chuẩn bị xe trước ca đêm, rồi quan sát và điều tra những hành khách đáng ngờ để quyết định đón, từ chối, điều tra thêm hay rời đi.
 
-**Giả định thiết kế trong GDD:** Unity 3D, điều khiển bằng bàn phím/chuột. Đây là định hướng đề xuất, chưa được xác nhận bởi cấu hình dự án hiện tại.
+**Nền tảng prototype đã chọn:** JavaScript thuần chạy trong trình duyệt, hình ảnh 2D nhìn từ trên xuống và điều khiển bàn phím. Đây là phạm vi prototype; GDD cũ có các đề xuất Unity/3D cần được xem là thay thế bởi quyết định này.
 
 ## 3. Người chơi mục tiêu và trải nghiệm mong muốn
 
@@ -41,7 +41,7 @@ Tạo bản chơi thử khoảng 10–15 phút để chứng minh vòng lặp c�
 - Ưu tiên khả năng đọc bằng chứng và điều khiển ổn định hơn hiệu ứng kinh dị phức tạp.
 - Không tiết lộ danh tính thật qua UI, log gameplay dành cho người chơi, hay giao diện điều tra.
 - Hệ thống thực thể phải cho phép tách danh tính khỏi thái độ/trạng thái; tránh giả định một loại thực thể luôn có cùng hành vi.
-- Prototype phải có thể chơi và kiểm tra được trên cấu hình PC mục tiêu; cấu hình tối thiểu cần được quyết định trước khi phát hành build.
+- Prototype phải chạy và kiểm tra được trên trình duyệt máy tính mục tiêu; trình duyệt hỗ trợ và cách đóng gói cần được chốt trước khi phát hành.
 - Không đưa multiplayer, bản đồ thế giới mở lớn, AI/LLM hoặc kinh tế phức tạp vào prototype.
 
 ## 7. Ngoài phạm vi prototype
@@ -54,6 +54,5 @@ Prototype đạt mục tiêu khi người chơi mới có thể hoàn thành cu�
 
 ## 9. Câu hỏi còn mở
 
-- Nền tảng/engine và cấu hình build mục tiêu chưa được xác nhận trong repository.
-- Cơ chế lưu tiến trình, cài đặt hỗ trợ tiếp cận và sơ đồ điều khiển cuối cùng chưa được chốt.
-- Mức phạt chính xác, thời lượng ca và cân bằng tài nguyên cần được xác định qua prototype/playtest.
+- Trình duyệt mục tiêu, cách đóng gói/phát hành, cơ chế lưu và cài đặt hỗ trợ tiếp cận cần được xác nhận.
+- Sơ đồ điều khiển và mức phạt chính xác, thời lượng ca, cân bằng tài nguyên cần được chốt qua prototype/playtest.

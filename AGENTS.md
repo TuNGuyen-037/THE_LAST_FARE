@@ -16,7 +16,8 @@ Nếu tài liệu mâu thuẫn với code đã được xác nhận hoặc một
 - Đọc các file liên quan trước khi sửa; kiểm tra trạng thái git và giữ nguyên thay đổi chưa commit của người khác.
 - Thay đổi nhỏ, đúng phạm vi yêu cầu. Không tái cấu trúc diện rộng hoặc thêm dependency nếu không cần.
 - Repository hiện là scaffold sớm. Các thư mục `.gitkeep` và file trống không đồng nghĩa tính năng đã tồn tại; không mô tả tính năng thiết kế như đã triển khai.
-- GDD gợi ý Unity 3D/C#, trong khi scaffold có một số file `.js`. Engine và toolchain chưa được xác nhận: không tự ý chuyển đổi toàn dự án hoặc thêm cấu hình engine trước khi có quyết định.
+- Quyết định hiện tại: prototype dùng JavaScript thuần chạy trong trình duyệt, hiển thị 2D nhìn từ trên xuống; không dùng Unity/C# và không thêm framework/build tool nếu chưa có lý do rõ ràng.
+- Scaffold hiện có các file `.js` nhưng chưa có trang HTML chạy game. Không mô tả chúng như tính năng đã hoạt động; cập nhật tài liệu khi cấu trúc thực tế đổi.
 - Giữ danh tính thật của thực thể tách khỏi dữ liệu quan sát mà UI nhận được. UI không được hiển thị đáp án nhận diện trước thời điểm thiết kế cho phép.
 - Tách loại thực thể khỏi disposition/state; đừng hardcode quy tắc kiểu một loại luôn thân thiện/nguy hiểm.
 - Bằng chứng mô tả quan sát được và độ tin cậy; hậu quả phải gắn với lựa chọn và cung cấp phản hồi dễ hiểu.
