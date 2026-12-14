@@ -13,7 +13,11 @@ Prototype game taxi kinh dị tâm lý, nơi người chơi lái xe, quan sát h
 
 ## Trạng thái hiện tại
 
-Repository mới có tài liệu thiết kế và một số file JavaScript scaffold trong `Engine/`. Chưa có `index.html`, trang chơi được, lệnh build/test hoặc gameplay đã triển khai. Vì vậy hiện chưa thể chạy game.
+Repository có `index.html` với canvas trống và một số file JavaScript scaffold trong `Engine/`. Gameplay chưa được triển khai, nên hiện chỉ mở được khung trang.
+
+## Mở trang hiện tại
+
+Nhấp đúp `run.bat` để mở `index.html` bằng trình duyệt mặc định. Không cần cài Unity, Node.js hay công cụ build để mở canvas scaffold này. Khi game chuyển sang dùng JavaScript modules, cách chạy có thể cần đổi sang local server.
 
 ## Bắt đầu phát triển
 
@@ -24,7 +28,7 @@ Checkpoint đầu tiên là **CP1 — Driving Foundation**:
 3. Đọc bàn phím để tăng tốc, phanh và rẽ; thêm va chạm đơn giản với mép đường.
 4. Chạy trong trình duyệt và kiểm tra lái từ điểm A tới B, dừng xe và không mắc kẹt.
 
-Sau khi có trang HTML, README sẽ được cập nhật bằng cách chạy chính xác. Nếu game dùng JavaScript module, cần mở qua local server; nếu dùng script thường, có thể ưu tiên cách chạy đơn giản hơn. Chưa thêm server hoặc công cụ build khi chưa cần.
+Nếu game dùng JavaScript module, cần mở qua local server; khi đó cập nhật `run.bat` theo cách chạy mới. Hiện chưa có lệnh build/test.
 
 ## Lộ trình prototype
 

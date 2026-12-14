@@ -2,7 +2,7 @@
 
 ## 1. Nền tảng và trạng thái
 
-Prototype dùng JavaScript thuần chạy trong trình duyệt, với màn chơi 2D nhìn từ trên xuống. Không dùng Unity/C# hay thư viện ngoài ở giai đoạn đầu. Ưu tiên Canvas 2D; có thể dùng DOM/CSS cho UI. Repository hiện chưa có trang HTML hay gameplay chạy được; các file JavaScript hiện có là scaffold.
+Prototype dùng JavaScript thuần chạy trong trình duyệt, với màn chơi 2D nhìn từ trên xuống. Không dùng Unity/C# hay thư viện ngoài ở giai đoạn đầu. Ưu tiên Canvas 2D; có thể dùng DOM/CSS cho UI. Repository đã có `index.html` với canvas trống và `run.bat` để mở trang; gameplay chưa được triển khai, các file JavaScript hiện có là scaffold.
 
 ## 2. Cấu trúc hiện có
 
@@ -54,7 +54,7 @@ Dùng ID ổn định và thao tác chuyển trạng thái có thể lặp an to
 
 ## 6. Chạy và kiểm tra
 
-Repository chưa có build/test/lint command hoặc trang chạy được. Khi thêm `index.html`, ghi chính xác cách mở game vào README. Ưu tiên kiểm tra thủ công CP1 trên trình duyệt: lái từ A đến B, phanh/dừng, rẽ, va chạm mép đường và làm mới trang. Chỉ thêm test runner/build tool khi nhu cầu đã rõ.
+Repository chưa có build/test/lint command hoặc gameplay chạy được. Cách mở canvas scaffold được ghi trong README. Ưu tiên kiểm tra thủ công CP1 trên trình duyệt: lái từ A đến B, phanh/dừng, rẽ, va chạm mép đường và làm mới trang. Chỉ thêm test runner/build tool khi nhu cầu đã rõ.
 
 ## 7. Quyết định còn mở
 
