@@ -19,16 +19,12 @@ if (!canvas || !context || !driverContainer || !dashboardContainer) {
 const input = new KeyboardInput();
 const taxi = new Taxi(TAXI_CONFIG, ROAD_LAYOUT.bounds, ROAD_LAYOUT.start);
 const vehicleState = new VehicleState();
-const driverView = new DriverView(driverContainer);
+const driverView = new DriverView(driverContainer, ROAD_LAYOUT);
 const dashboard = new Dashboard(dashboardContainer);
 
 function update(deltaTime) {
   taxi.update(input.getControls(), deltaTime);
-  vehicleState.syncFromTaxi(taxi);
-  vehicleState.heading = ((taxi.angle + Math.PI) % (Math.PI * 2)) - Math.PI;
-  vehicleState.lateral =
-    (taxi.x - (ROAD_LAYOUT.bounds.x + ROAD_LAYOUT.bounds.width / 2)) /
-    (ROAD_LAYOUT.bounds.width / 2);
+  vehicleState.syncFromTaxi(taxi, ROAD_LAYOUT.bounds);
 }
 
 function render() {
