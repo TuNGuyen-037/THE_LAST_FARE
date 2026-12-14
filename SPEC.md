@@ -47,7 +47,7 @@ Mỗi hành động chỉ trả về quan sát/đối thoại phù hợp với �
 - Từ chối một hành khách vô hại có thể làm mất cơ hội/manh mối; đón nhầm thực thể nguy hiểm có thể ảnh hưởng xe, tài nguyên hoặc khả năng sống sót.
 - Hậu quả phải có phản hồi dễ hiểu và gắn với hành động. Không áp dụng hình phạt nặng cho lựa chọn dựa trên bằng chứng chưa được cung cấp.
 
-## 6. Resurces and survival (prototype scope)
+## 6. Resources and survival (prototype scope)
 
 Prototype ưu tiên tiền, nhiên liệu, tình trạng xe/engine, đèn/camera và manh mối. Thể trạng, pin, fear system và nhiều cấp thất bại có thể hoãn nếu cản trở việc chứng minh vòng lặp chính. Khi tài nguyên thay đổi, UI/báo cáo cần phản ánh đúng giá trị mới. Hết nhiên liệu phải ngăn xe tiếp tục chạy theo đúng thiết kế, không tạo trạng thái lỗi không thể khôi phục ngoài ý muốn.
 
