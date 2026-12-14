@@ -2,7 +2,7 @@
 
 ## 1. Nền tảng và trạng thái
 
-Prototype dùng JavaScript thuần chạy trong trình duyệt, với màn chơi 2D nhìn từ trên xuống. Không dùng Unity/C# hay thư viện ngoài ở giai đoạn đầu. Ưu tiên Canvas 2D; có thể dùng DOM/CSS cho UI. Repository đã có `index.html` với canvas trống và `run.bat` để mở trang; gameplay chưa được triển khai, các file JavaScript hiện có là scaffold.
+Prototype dùng JavaScript thuần chạy trong trình duyệt, với màn chơi 2D nhìn từ trên xuống. Không dùng Unity/C# hay thư viện ngoài ở giai đoạn đầu. Ưu tiên Canvas 2D; có thể dùng DOM/CSS cho UI. CP1 hiện có blockout đường thẳng, xe taxi, input bàn phím và va chạm với biên đường. `run.bat` chạy local server bằng Python 3 để hỗ trợ ES modules.
 
 ## 2. Cấu trúc hiện có
 
@@ -11,10 +11,13 @@ Assets/                 placeholder tài nguyên
 Engine/
   Core/                 EventSystem.js, GameLoop.js, SceneManager.js
   ECS/                  Component.js, Entity.js, System.js
-  Input/                placeholder
+  Input/                KeyBoardInput.js
   Physics/              placeholder
   Rendering/            placeholder
-Game/                   các thư mục gameplay placeholder
+Game/
+  Vehicle/              Taxi.js
+  World/                RoadData.js, TaxiConfig.js, RoadCollision.js
+  main.js               khởi tạo màn chơi CP1
 Tests/                  placeholder
 UI/                     placeholder
 ```
@@ -54,11 +57,10 @@ Dùng ID ổn định và thao tác chuyển trạng thái có thể lặp an to
 
 ## 6. Chạy và kiểm tra
 
-Repository chưa có build/test/lint command hoặc gameplay chạy được. Cách mở canvas scaffold được ghi trong README. Ưu tiên kiểm tra thủ công CP1 trên trình duyệt: lái từ A đến B, phanh/dừng, rẽ, va chạm mép đường và làm mới trang. Chỉ thêm test runner/build tool khi nhu cầu đã rõ.
+Repository chưa có build/test/lint command. Cách chạy và kiểm tra thủ công CP1 được ghi trong README: lái từ A đến B, phanh/dừng, rẽ, va chạm mép đường và tải lại trang. Chỉ thêm test runner/build tool khi nhu cầu đã rõ.
 
 ## 7. Quyết định còn mở
 
 - Trình duyệt desktop tối thiểu cần hỗ trợ.
-- Mở trực tiếp trang hay dùng local server, tùy việc có sử dụng ES modules hay không.
 - Cách đóng gói/phát hành và lưu tiến trình.
 - Quy ước input cuối cùng; hiện đề xuất bàn phím.

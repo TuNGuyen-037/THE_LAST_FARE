@@ -13,7 +13,7 @@ Cảm ơn bạn đã muốn đóng góp. Dự án đang ở giai đoạn prototy
 
 1. Tạo nhánh riêng từ nhánh mặc định.
 2. Giữ mỗi thay đổi tập trung vào một mục tiêu; cập nhật tài liệu liên quan khi hành vi hoặc phạm vi thay đổi.
-3. Chạy kiểm tra phù hợp với JavaScript/trình duyệt. Repository hiện chưa có trang chạy hoặc build/test command; đừng ghi nhận kiểm tra là thành công nếu chưa thực sự chạy được.
+3. Chạy kiểm tra phù hợp với JavaScript/trình duyệt. Repository đã có trang chạy nhưng chưa có build/test command; đừng ghi nhận kiểm tra là thành công nếu chưa thực sự chạy được.
 4. Mở pull request mô tả mục tiêu, thay đổi, cách kiểm tra, ảnh hưởng gameplay và nội dung chưa hoàn tất. Thêm ảnh/video khi thay đổi hình ảnh hoặc UI nếu có thể.
 
 ## Quy ước code

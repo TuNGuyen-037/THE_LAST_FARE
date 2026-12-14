@@ -3,7 +3,9 @@ export class KeyboardInput {
         this.keys = new Set();
 
         window.addEventListener("keydown", (e) => {
-            this.keys.add(e.key.toLowerCase());
+            const key = e.key.toLowerCase();
+            if (key.startsWith("arrow")) e.preventDefault();
+            this.keys.add(key);
         });
 
         window.addEventListener("keyup", (e) => {

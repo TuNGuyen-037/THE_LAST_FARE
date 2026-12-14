@@ -17,7 +17,7 @@ Nếu tài liệu mâu thuẫn với code đã được xác nhận hoặc một
 - Thay đổi nhỏ, đúng phạm vi yêu cầu. Không tái cấu trúc diện rộng hoặc thêm dependency nếu không cần.
 - Repository hiện là scaffold sớm. Các thư mục `.gitkeep` và file trống không đồng nghĩa tính năng đã tồn tại; không mô tả tính năng thiết kế như đã triển khai.
 - Quyết định hiện tại: prototype dùng JavaScript thuần chạy trong trình duyệt, hiển thị 2D nhìn từ trên xuống; không dùng Unity/C# và không thêm framework/build tool nếu chưa có lý do rõ ràng.
-- Scaffold hiện có `index.html`/`run.bat` để mở canvas trống; gameplay chưa được triển khai. Không mô tả chúng như tính năng đã hoạt động; cập nhật tài liệu khi cấu trúc thực tế đổi.
+- Scaffold hiện có `index.html`/`run.bat` và blockout lái xe CP1. Các hệ thống taxi, điều tra và sinh tồn còn lại chưa được triển khai; mô tả đúng phạm vi đã chạy.
 - Giữ danh tính thật của thực thể tách khỏi dữ liệu quan sát mà UI nhận được. UI không được hiển thị đáp án nhận diện trước thời điểm thiết kế cho phép.
 - Tách loại thực thể khỏi disposition/state; đừng hardcode quy tắc kiểu một loại luôn thân thiện/nguy hiểm.
 - Bằng chứng mô tả quan sát được và độ tin cậy; hậu quả phải gắn với lựa chọn và cung cấp phản hồi dễ hiểu.

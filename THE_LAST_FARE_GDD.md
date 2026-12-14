@@ -726,7 +726,7 @@ Với hai thực thể này, prototype đã có thể chứng minh được đi�
 
 ## 9.1. Công nghệ prototype
 
-**JavaScript thuần + HTML/CSS trong trình duyệt; màn chơi 2D nhìn từ trên xuống.** Phạm vi này cho phép bắt đầu mà không cần Unity. Ưu tiên Canvas 2D có sẵn của trình duyệt, chưa thêm framework hay bước build. Repository hiện chưa có trang HTML hoặc hướng dẫn chạy game; cần tạo chúng ở CP1.
+**JavaScript thuần + HTML/CSS trong trình duyệt; màn chơi 2D nhìn từ trên xuống.** Phạm vi này cho phép bắt đầu mà không cần Unity. Ưu tiên Canvas 2D có sẵn của trình duyệt, chưa thêm framework hay bước build. Trang HTML và blockout lái xe CP1 đã có; hướng dẫn chạy nằm trong README.
 
 ## 9.2. Cấu trúc thư mục
 

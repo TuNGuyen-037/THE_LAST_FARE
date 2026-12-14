@@ -1,19 +1,12 @@
-
-/**
- * Runs the game's update and render callbacks once per animation frame.
- * Delta time is measured in seconds and capped to avoid a large simulation
- * jump after the tab has been inactive.
- */
+/** Runs update and render callbacks once per animation frame. */
 export class GameLoop {
   constructor({ update, render, maxDeltaTime = 0.1 } = {}) {
     if (typeof update !== "function") {
       throw new TypeError("GameLoop requires an update callback.");
     }
-
     if (typeof render !== "function") {
       throw new TypeError("GameLoop requires a render callback.");
     }
-
     if (!Number.isFinite(maxDeltaTime) || maxDeltaTime <= 0) {
       throw new RangeError("maxDeltaTime must be a positive finite number.");
     }
@@ -21,11 +14,9 @@ export class GameLoop {
     this.update = update;
     this.render = render;
     this.maxDeltaTime = maxDeltaTime;
-
     this.isRunning = false;
     this.animationFrameId = null;
     this.previousTimestamp = null;
-
     this.frame = this.frame.bind(this);
   }
 
@@ -41,20 +32,18 @@ export class GameLoop {
     if (!this.isRunning) return;
 
     this.isRunning = false;
-
     if (this.animationFrameId !== null) {
       cancelAnimationFrame(this.animationFrameId);
       this.animationFrameId = null;
     }
-
     this.previousTimestamp = null;
   }
 
   frame(timestamp) {
     if (!this.isRunning) return;
 
-    // This frame has fired; clear its id before callbacks run so stop/start
-    // called by a callback cannot accidentally schedule two loops.
+    // Clear the fired frame ID before callbacks so stop/start cannot duplicate
+    // the loop if called from inside update or render.
     this.animationFrameId = null;
 
     const deltaTime =
@@ -63,7 +52,6 @@ export class GameLoop {
         : Math.min((timestamp - this.previousTimestamp) / 1000, this.maxDeltaTime);
 
     this.previousTimestamp = timestamp;
-
     this.update(deltaTime);
     this.render(deltaTime);
 

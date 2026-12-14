@@ -6,29 +6,29 @@ Prototype game taxi kinh dị tâm lý, nơi người chơi lái xe, quan sát h
 
 - JavaScript thuần chạy trong trình duyệt desktop.
 - Màn chơi 2D nhìn từ trên xuống; dự kiến dùng Canvas 2D.
-- Không cần Unity, C# hay framework ngoài cho prototype ban đầu.
+- Không cần Unity, C# hay framework game ngoài cho prototype ban đầu.
 - Làm theo từng cổng: lái xe → cuốc taxi → điều tra → hậu quả → hoàn thiện → playtest.
 
-Đây là quyết định cho prototype hiện tại. GDD trước đây có đề xuất Unity/3D; hướng đó đã được thay bằng lựa chọn JavaScript/trình duyệt/2D. Các thư mục và file `.gitkeep` hiện mới là scaffold, chưa phải gameplay đã chạy.
+Đây là quyết định cho prototype hiện tại. GDD trước đây có đề xuất Unity/3D; hướng đó đã được thay bằng lựa chọn JavaScript/trình duyệt/2D. Một số thư mục vẫn là placeholder; phần lái xe CP1 hiện là blockout đơn giản.
 
 ## Trạng thái hiện tại
 
-Repository có `index.html` với canvas trống và một số file JavaScript scaffold trong `Engine/`. Gameplay chưa được triển khai, nên hiện chỉ mở được khung trang.
+Repository có màn lái thử CP1: một đoạn đường thẳng, taxi hình khối, điều khiển bàn phím và va chạm với biên đường. Đây là blockout để thử cảm giác lái; chưa có cuốc taxi, NPC hay điều tra.
 
 ## Mở trang hiện tại
 
-Nhấp đúp `run.bat` để mở `index.html` bằng trình duyệt mặc định. Không cần cài Unity, Node.js hay công cụ build để mở canvas scaffold này. Khi game chuyển sang dùng JavaScript modules, cách chạy có thể cần đổi sang local server.
+Nhấp đúp `run.bat`. Script dùng Python 3 có sẵn để mở local server, sau đó mở game tại `http://127.0.0.1:8765/index.html`. Không cần Unity, Node.js hoặc cài thêm package. Để dừng server, đóng cửa sổ server đang thu nhỏ.
 
 ## Bắt đầu phát triển
 
 Checkpoint đầu tiên là **CP1 — Driving Foundation**:
 
-1. Tạo `index.html` làm trang vào game và một `<canvas>` cho màn chơi.
-2. Tạo khu vực đường thử nhỏ nhìn từ trên xuống, cùng xe taxi tạm bằng hình khối.
-3. Đọc bàn phím để tăng tốc, phanh và rẽ; thêm va chạm đơn giản với mép đường.
-4. Chạy trong trình duyệt và kiểm tra lái từ điểm A tới B, dừng xe và không mắc kẹt.
+1. Chỉnh thông số đường trong `Game/World/RoadData.js`.
+2. Chỉnh kích thước và cảm giác lái trong `Game/World/TaxiConfig.js`.
+3. Chạy `run.bat`, lái bằng W/S hoặc phím mũi tên; A/D hoặc trái/phải để rẽ.
+4. Kiểm tra lái từ A tới B, dừng xe và va vào biên đường.
 
-Nếu game dùng JavaScript module, cần mở qua local server; khi đó cập nhật `run.bat` theo cách chạy mới. Hiện chưa có lệnh build/test.
+Các file JavaScript dùng ES modules nên cần mở qua local server. Hiện chưa có lệnh build/test riêng.
 
 ## Lộ trình prototype
 
