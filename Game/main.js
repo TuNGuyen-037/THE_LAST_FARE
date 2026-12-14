@@ -25,6 +25,10 @@ const dashboard = new Dashboard(dashboardContainer);
 function update(deltaTime) {
   taxi.update(input.getControls(), deltaTime);
   vehicleState.syncFromTaxi(taxi);
+  vehicleState.heading = ((taxi.angle + Math.PI) % (Math.PI * 2)) - Math.PI;
+  vehicleState.lateral =
+    (taxi.x - (ROAD_LAYOUT.bounds.x + ROAD_LAYOUT.bounds.width / 2)) /
+    (ROAD_LAYOUT.bounds.width / 2);
 }
 
 function render() {
